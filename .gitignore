@@ -1,0 +1,25 @@
+# ModelSim artifacts
+work/
+transcript
+*.wlf
+*.vstf
+*.ini.bak
+wlft*
+vsim_stacktrace.vstf
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp
+
+work/
+transcript
+*.wlf
+modelsim.ini
+__pycache__/
+dist/

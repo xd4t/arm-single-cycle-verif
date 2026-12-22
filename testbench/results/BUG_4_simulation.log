@@ -1,0 +1,439 @@
+ARM single-cycle verification log
+cycle -1: kiem tra trang thai cuoi, -2: gia tri EXPECT, -3: so sanh chay lai
+
+===== t00_book =====
+   time cycle  pc        instr      rw  wa3  wd3        mw  adr       wdata     pc_next
+     20     0  00000000  e04f000f   1    0  00000000   0   00000000  00000008  00000004
+     30     1  00000004  e2802005   1    2  00000005   0   00000005  00000000  00000008
+     40     2  00000008  e280300c   1    3  0000000c   0   0000000c  00000000  0000000c
+     50     3  0000000c  e2437009   1    7  fffffff7   0   fffffff7  00000000  00000010
+[FAIL] t00_book cycle=3 field=wd3 exp=00000003 got=fffffff7
+     60     4  00000010  e1874002   1    4  0000000c   0   0000000c  0000000c  00000014
+[FAIL] t00_book cycle=4 field=wd3 exp=00000007 got=0000000c
+     70     5  00000014  e0035004   1    5  00000000   0   00000000  0000000c  00000018
+[FAIL] t00_book cycle=5 field=wd3 exp=00000004 got=00000000
+     80     6  00000018  e0855004   1    5  00000000   0   00000000  00000000  0000001c
+[FAIL] t00_book cycle=6 field=wd3 exp=0000000b got=00000000
+     90     7  0000001c  e0558007   1    8  00000000   0   00000000  00000000  00000020
+[FAIL] t00_book cycle=7 field=wd3 exp=00000008 got=00000000
+    100     8  00000020  0a00000c   0    0  00000058   0   00000058  00000000  00000058
+[FAIL] t00_book cycle=8 field=flags exp=00000002 got=00000006
+[FAIL] t00_book cycle=8 field=pc_next exp=00000024 got=00000058
+    110     9  00000058  e5802064   0    2  00000000   1   00000064  0000000c  0000005c
+[FAIL] t00_book cycle=9 field=flags exp=00000002 got=00000006
+[FAIL] t00_book cycle=9 field=pc exp=00000024 got=00000058
+[FAIL] t00_book cycle=9 field=instr exp=e0538004 got=e5802064
+[FAIL] t00_book cycle=9 field=regwrite exp=00000001 got=00000000
+[FAIL] t00_book cycle=9 field=memwrite exp=00000000 got=00000001
+[FAIL] t00_book cycle=9 field=pc_next exp=00000028 got=0000005c
+[FAIL] t00_book cycle=9 field=wa3 exp=00000008 got=00000002
+[FAIL] t00_book cycle=9 field=wd3 exp=00000005 got=00000000
+    120    10  0000005c  eafffffe   0   15  0000005c   0   0000005c  00000000  0000005c
+[FAIL] t00_book cycle=10 field=flags exp=00000002 got=00000006
+[FAIL] t00_book cycle=10 field=pc exp=00000028 got=0000005c
+[FAIL] t00_book cycle=10 field=instr exp=aa000000 got=eafffffe
+[FAIL] t00_book cycle=10 field=pc_next exp=00000030 got=0000005c
+[FAIL] t00_book cycle=-1 field=R2 exp=00000005 got=0000000c
+[FAIL] t00_book cycle=-1 field=R3 exp=0000000c got=00000000
+[FAIL] t00_book cycle=-1 field=R4 exp=00000007 got=00000000
+[FAIL] t00_book cycle=-1 field=R5 exp=0000000b got=00000000
+[FAIL] t00_book cycle=-1 field=R6 exp=00000000 got=fffffff7
+[FAIL] t00_book cycle=-1 field=R7 exp=00000003 got=00000000
+[FAIL] t00_book cycle=-1 field=R8 exp=00000005 got=00000000
+[FAIL] t00_book cycle=-1 field=M[100] exp=00000000 got=0000000c
+[FAIL] t00_book cycle=-2 field=expect M[100] exp=00000007 got=0000000c
+[FAIL] t00_book cycle=-2 field=expect M[96] exp=00000007 got=00000000
+TEST t00_book: FAIL (187 checks, 29 errors)
+
+===== t01_add_sub =====
+   time cycle  pc        instr      rw  wa3  wd3        mw  adr       wdata     pc_next
+    140     0  00000000  e0400000   1    0  00000000   0   00000000  00000000  00000004
+    150     1  00000004  e2801000   1    1  00000000   0   00000000  00000000  00000008
+    160     2  00000008  e2802019   1    2  00000019   0   00000019  00000000  0000000c
+    170     3  0000000c  e2823000   1    3  00000019   0   00000019  00000000  00000010
+    180     4  00000010  e0424003   1    4  00000019   0   00000019  00000000  00000014
+[FAIL] t01_add_sub cycle=4 field=wd3 exp=00000000 got=00000019
+    190     5  00000014  e280500a   1    5  0000000a   0   0000000a  00000000  00000018
+    200     6  00000018  e0456002   1    6  ffffffe7   0   ffffffe7  00000019  0000001c
+[FAIL] t01_add_sub cycle=6 field=wd3 exp=fffffff1 got=ffffffe7
+    210     7  0000001c  e0427005   1    7  00000019   0   00000019  00000000  00000020
+[FAIL] t01_add_sub cycle=7 field=wd3 exp=0000000f got=00000019
+    220     8  00000020  e0868007   1    8  00000019   0   00000019  00000000  00000024
+[FAIL] t01_add_sub cycle=8 field=wd3 exp=00000000 got=00000019
+    230     9  00000024  e5909000   1    9  7fffffff   0   00000000  00000000  00000028
+    240    10  00000028  e299a001   1   10  00000001   0   00000001  00000000  0000002c
+[FAIL] t01_add_sub cycle=10 field=wd3 exp=80000000 got=00000001
+    250    11  0000002c  e590b004   1   11  80000000   0   00000004  0000000a  00000030
+[FAIL] t01_add_sub cycle=11 field=flags exp=00000009 got=00000000
+    260    12  00000030  e25bc001   1   12  ffffffff   0   ffffffff  00000000  00000034
+[FAIL] t01_add_sub cycle=12 field=flags exp=00000009 got=00000000
+[FAIL] t01_add_sub cycle=12 field=wd3 exp=7fffffff got=ffffffff
+    270    13  00000034  e590d008   1   13  ffffffff   0   00000008  7fffffff  00000038
+[FAIL] t01_add_sub cycle=13 field=flags exp=00000003 got=00000008
+    280    14  00000038  e29de001   1   14  00000001   0   00000001  00000000  0000003c
+[FAIL] t01_add_sub cycle=14 field=flags exp=00000003 got=00000008
+[FAIL] t01_add_sub cycle=14 field=wd3 exp=00000000 got=00000001
+    290    15  0000003c  e08d100d   1    1  00000000   0   00000000  00000000  00000040
+[FAIL] t01_add_sub cycle=15 field=flags exp=00000006 got=00000000
+[FAIL] t01_add_sub cycle=15 field=wd3 exp=fffffffe got=00000000
+    300    16  00000040  e580a010   0   10  00000000   1   00000010  80000000  00000044
+[FAIL] t01_add_sub cycle=16 field=flags exp=00000006 got=00000000
+    310    17  00000044  e580c014   0   12  00000000   1   00000014  ffffffff  00000048
+[FAIL] t01_add_sub cycle=17 field=flags exp=00000006 got=00000000
+[FAIL] t01_add_sub cycle=17 field=wdata exp=7fffffff got=ffffffff
+    320    18  00000048  e580e018   0   14  00000000   1   00000018  00000001  0000004c
+[FAIL] t01_add_sub cycle=18 field=flags exp=00000006 got=00000000
+[FAIL] t01_add_sub cycle=18 field=wdata exp=00000000 got=00000001
+    330    19  0000004c  eafffffe   0   15  0000004c   0   0000004c  00000001  0000004c
+[FAIL] t01_add_sub cycle=19 field=flags exp=00000006 got=00000000
+[FAIL] t01_add_sub cycle=-1 field=R1 exp=fffffffe got=00000000
+[FAIL] t01_add_sub cycle=-1 field=R3 exp=00000019 got=00000000
+[FAIL] t01_add_sub cycle=-1 field=R4 exp=00000000 got=0000000a
+[FAIL] t01_add_sub cycle=-1 field=R5 exp=0000000a got=00000000
+[FAIL] t01_add_sub cycle=-1 field=R6 exp=fffffff1 got=00000019
+[FAIL] t01_add_sub cycle=-1 field=R7 exp=0000000f got=00000000
+[FAIL] t01_add_sub cycle=-1 field=R8 exp=00000000 got=7fffffff
+[FAIL] t01_add_sub cycle=-1 field=R9 exp=7fffffff got=00000000
+[FAIL] t01_add_sub cycle=-1 field=R11 exp=80000000 got=00000000
+[FAIL] t01_add_sub cycle=-1 field=R12 exp=7fffffff got=ffffffff
+[FAIL] t01_add_sub cycle=-1 field=R13 exp=ffffffff got=00000000
+[FAIL] t01_add_sub cycle=-1 field=R14 exp=00000000 got=00000001
+[FAIL] t01_add_sub cycle=-1 field=M[20] exp=7fffffff got=ffffffff
+[FAIL] t01_add_sub cycle=-1 field=M[24] exp=00000000 got=00000001
+[FAIL] t01_add_sub cycle=-2 field=expect R1 exp=fffffffe got=00000000
+[FAIL] t01_add_sub cycle=-2 field=expect R3 exp=00000019 got=00000000
+[FAIL] t01_add_sub cycle=-2 field=expect R4 exp=00000000 got=0000000a
+[FAIL] t01_add_sub cycle=-2 field=expect R6 exp=fffffff1 got=00000019
+[FAIL] t01_add_sub cycle=-2 field=expect R7 exp=0000000f got=00000000
+[FAIL] t01_add_sub cycle=-2 field=expect R8 exp=00000000 got=7fffffff
+[FAIL] t01_add_sub cycle=-2 field=expect R12 exp=7fffffff got=ffffffff
+[FAIL] t01_add_sub cycle=-2 field=expect R14 exp=00000000 got=00000001
+[FAIL] t01_add_sub cycle=-2 field=expect M[20] exp=7fffffff got=ffffffff
+[FAIL] t01_add_sub cycle=-2 field=expect M[24] exp=00000000 got=00000001
+TEST t01_add_sub: FAIL (290 checks, 43 errors)
+
+===== t02_logic =====
+   time cycle  pc        instr      rw  wa3  wd3        mw  adr       wdata     pc_next
+    350     0  00000000  e5901000   1    1  aaaaaaaa   0   00000000  00000000  00000004
+    360     1  00000004  e5902004   1    2  xxxxxxxx   0   aaaaaaae  00000000  00000008
+[FAIL] t02_logic cycle=1 field=wd3 exp=55555555 got=xxxxxxxx
+    370     2  00000008  e5903008   1    3  xxxxxxxx   0   aaaaaab2  00000000  0000000c
+[FAIL] t02_logic cycle=2 field=wd3 exp=ffffffff got=xxxxxxxx
+    380     3  0000000c  e590400c   1    4  xxxxxxxx   0   aaaaaab6  00000000  00000010
+[FAIL] t02_logic cycle=3 field=wd3 exp=00000001 got=xxxxxxxx
+    390     4  00000010  e5905010   1    5  xxxxxxxx   0   aaaaaaba  aaaaaaaa  00000014
+[FAIL] t02_logic cycle=4 field=wd3 exp=80000000 got=xxxxxxxx
+    400     5  00000014  e5906014   1    6  xxxxxxxx   0   aaaaaabe  xxxxxxxx  00000018
+[FAIL] t02_logic cycle=5 field=wd3 exp=00000100 got=xxxxxxxx
+    410     6  00000018  e0017002   1    7  XXXXXXXX   0   XXXXXXXX  xxxxxxxx  0000001c
+[FAIL] t02_logic cycle=6 field=wd3 exp=00000000 got=XXXXXXXX
+    420     7  0000001c  e1818002   1    8  XXXXXXXX   0   XXXXXXXX  xxxxxxxx  00000020
+[FAIL] t02_logic cycle=7 field=wd3 exp=ffffffff got=XXXXXXXX
+    430     8  00000020  e0019003   1    9  00000000   0   00000000  00000000  00000024
+[FAIL] t02_logic cycle=8 field=wd3 exp=aaaaaaaa got=00000000
+    440     9  00000024  e182a000   1   10  XXXXXXXX   0   XXXXXXXX  aaaaaaaa  00000028
+[FAIL] t02_logic cycle=9 field=wd3 exp=55555555 got=XXXXXXXX
+    450    10  00000028  e003b000   1   11  00000000   0   00000000  aaaaaaaa  0000002c
+    460    11  0000002c  e180c000   1   12  aaaaaaaa   0   aaaaaaaa  aaaaaaaa  00000030
+[FAIL] t02_logic cycle=11 field=wd3 exp=00000000 got=aaaaaaaa
+    470    12  00000030  e004d000   1   13  XXXXXXXX   0   XXXXXXXX  aaaaaaaa  00000034
+[FAIL] t02_logic cycle=12 field=wd3 exp=00000000 got=XXXXXXXX
+    480    13  00000034  e185e000   1   14  aaaaaaaa   0   aaaaaaaa  aaaaaaaa  00000038
+[FAIL] t02_logic cycle=13 field=wd3 exp=80000000 got=aaaaaaaa
+    490    14  00000038  e5807020   0    7  xxxxxxxx   1   aaaaaaca  00000000  0000003c
+[FAIL] t02_logic cycle=14 field=adr exp=00000020 got=aaaaaaca
+    500    15  0000003c  e5809024   0    9  xxxxxxxx   1   aaaaaace  00000000  00000040
+[FAIL] t02_logic cycle=15 field=adr exp=00000024 got=aaaaaace
+[FAIL] t02_logic cycle=15 field=wdata exp=aaaaaaaa got=00000000
+    510    16  00000040  e580b028   0   11  xxxxxxxx   1   aaaaaad2  00000000  00000044
+[FAIL] t02_logic cycle=16 field=adr exp=00000028 got=aaaaaad2
+    520    17  00000044  e580d02c   0   13  xxxxxxxx   1   aaaaaad6  00000000  00000048
+[FAIL] t02_logic cycle=17 field=adr exp=0000002c got=aaaaaad6
+    530    18  00000048  e1867000   1    7  aaaaaaaa   0   aaaaaaaa  aaaaaaaa  0000004c
+[FAIL] t02_logic cycle=18 field=wd3 exp=00000100 got=aaaaaaaa
+    540    19  0000004c  e0038003   1    8  00000000   0   00000000  00000000  00000050
+[FAIL] t02_logic cycle=19 field=wd3 exp=ffffffff got=00000000
+    550    20  00000050  e0119002   1    9  XXXXXXXX   0   XXXXXXXX  xxxxxxxx  00000054
+[FAIL] t02_logic cycle=20 field=wd3 exp=00000000 got=XXXXXXXX
+    560    21  00000054  e191a002   1   10  XXXXXXXX   0   XXXXXXXX  xxxxxxxx  00000058
+[FAIL] t02_logic cycle=21 field=flags exp=00000004 got=0000000X
+[FAIL] t02_logic cycle=21 field=wd3 exp=ffffffff got=XXXXXXXX
+qua nhieu loi, dung test t02_logic
+[FAIL] t02_logic cycle=-1 field=R0 exp=00000000 got=aaaaaaaa
+[FAIL] t02_logic cycle=-1 field=R2 exp=55555555 got=xxxxxxxx
+[FAIL] t02_logic cycle=-1 field=R3 exp=ffffffff got=00000000
+[FAIL] t02_logic cycle=-1 field=R4 exp=00000001 got=xxxxxxxx
+[FAIL] t02_logic cycle=-1 field=R5 exp=80000000 got=00000000
+[FAIL] t02_logic cycle=-1 field=R6 exp=00000100 got=aaaaaaaa
+[FAIL] t02_logic cycle=-1 field=R7 exp=00000100 got=00000000
+[FAIL] t02_logic cycle=-1 field=R8 exp=ffffffff got=XXXXXXXX
+[FAIL] t02_logic cycle=-1 field=R10 exp=ffffffff got=00000000
+[FAIL] t02_logic cycle=-1 field=R12 exp=00000000 got=XXXXXXXX
+[FAIL] t02_logic cycle=-1 field=R14 exp=80000000 got=aaaaaaaa
+[FAIL] t02_logic cycle=-1 field=M[36] exp=aaaaaaaa got=00000000
+[FAIL] t02_logic cycle=-2 field=expect R7 exp=00000100 got=00000000
+[FAIL] t02_logic cycle=-2 field=expect R8 exp=ffffffff got=XXXXXXXX
+[FAIL] t02_logic cycle=-2 field=expect R10 exp=ffffffff got=00000000
+[FAIL] t02_logic cycle=-2 field=expect R11 exp=000000aa got=00000000
+[FAIL] t02_logic cycle=-2 field=expect R12 exp=00000081 got=XXXXXXXX
+[FAIL] t02_logic cycle=-2 field=expect R14 exp=80000000 got=aaaaaaaa
+[FAIL] t02_logic cycle=-2 field=expect M[36] exp=aaaaaaaa got=00000000
+TEST t02_logic: FAIL (311 checks, 41 errors)
+
+===== t03_load =====
+   time cycle  pc        instr      rw  wa3  wd3        mw  adr       wdata     pc_next
+    580     0  00000000  e2801028   1    1  00000028   0   00000028  00000000  00000004
+    590     1  00000004  e5902000   1    2  cafebabe   0   00000028  00000028  00000008
+[FAIL] t03_load cycle=1 field=wd3 exp=00000000 got=cafebabe
+    600     2  00000008  e5903004   1    3  00000000   0   0000002c  00000000  0000000c
+[FAIL] t03_load cycle=2 field=wd3 exp=12345678 got=00000000
+    610     3  0000000c  e5904008   1    4  00000000   0   00000030  00000000  00000010
+[FAIL] t03_load cycle=3 field=wd3 exp=deadbeef got=00000000
+    620     4  00000010  e5915000   1    5  cafebabe   0   00000028  00000028  00000014
+    630     5  00000014  e59060fc   1    6  xxxxxxxx   0   00000124  00000000  00000018
+[FAIL] t03_load cycle=5 field=wd3 exp=5a5a5a5a got=xxxxxxxx
+    640     6  00000018  e59170d4   1    7  5a5a5a5a   0   000000fc  cafebabe  0000001c
+    650     7  0000001c  e5908014   1    8  00000000   0   0000003c  cafebabe  00000020
+[FAIL] t03_load cycle=7 field=wd3 exp=ffffffff got=00000000
+    660     8  00000020  e0839004   1    9  cafebabe   0   cafebabe  cafebabe  00000024
+[FAIL] t03_load cycle=8 field=wd3 exp=f0e21567 got=cafebabe
+    670     9  00000024  e591a000   1   10  cafebabe   0   00000028  00000028  00000028
+    680    10  00000028  eafffffe   0   15  00000028   0   00000028  00000000  00000028
+[FAIL] t03_load cycle=-1 field=R0 exp=00000000 got=00000028
+[FAIL] t03_load cycle=-1 field=R3 exp=12345678 got=00000000
+[FAIL] t03_load cycle=-1 field=R4 exp=deadbeef got=cafebabe
+[FAIL] t03_load cycle=-1 field=R5 exp=cafebabe got=00000000
+[FAIL] t03_load cycle=-1 field=R7 exp=5a5a5a5a got=00000000
+[FAIL] t03_load cycle=-1 field=R8 exp=ffffffff got=cafebabe
+[FAIL] t03_load cycle=-1 field=R9 exp=f0e21567 got=00000000
+[FAIL] t03_load cycle=-2 field=expect R3 exp=12345678 got=00000000
+[FAIL] t03_load cycle=-2 field=expect R4 exp=deadbeef got=cafebabe
+[FAIL] t03_load cycle=-2 field=expect R5 exp=cafebabe got=00000000
+[FAIL] t03_load cycle=-2 field=expect R7 exp=5a5a5a5a got=00000000
+[FAIL] t03_load cycle=-2 field=expect R8 exp=ffffffff got=cafebabe
+[FAIL] t03_load cycle=-2 field=expect R9 exp=f0e21567 got=00000000
+TEST t03_load: FAIL (196 checks, 19 errors)
+
+===== t04_store =====
+   time cycle  pc        instr      rw  wa3  wd3        mw  adr       wdata     pc_next
+    700     0  00000000  e2801011   1    1  00000011   0   00000011  00000011  00000004
+    710     1  00000004  e2802022   1    2  00000033   0   00000033  00000000  00000008
+[FAIL] t04_store cycle=1 field=wd3 exp=00000022 got=00000033
+    720     2  00000008  e28030ff   1    3  00000110   0   00000110  00000010  0000000c
+[FAIL] t04_store cycle=2 field=wd3 exp=000000ff got=00000110
+    730     3  0000000c  e2804064   1    4  00000075   0   00000075  00000000  00000010
+[FAIL] t04_store cycle=3 field=wd3 exp=00000064 got=00000075
+    740     4  00000010  e5801000   0    1  00000000   1   00000011  00000011  00000014
+[FAIL] t04_store cycle=4 field=adr exp=00000000 got=00000011
+    750     5  00000014  e5802004   0    2  00000000   1   00000015  00000110  00000018
+[FAIL] t04_store cycle=5 field=adr exp=00000004 got=00000015
+[FAIL] t04_store cycle=5 field=wdata exp=00000022 got=00000110
+    760     6  00000018  e5843000   0    3  00000000   1   00000075  00000000  0000001c
+[FAIL] t04_store cycle=6 field=adr exp=00000064 got=00000075
+[FAIL] t04_store cycle=6 field=wdata exp=000000ff got=00000000
+    770     7  0000001c  e5841008   0    1  00000000   1   0000007d  00000011  00000020
+[FAIL] t04_store cycle=7 field=adr exp=0000006c got=0000007d
+    780     8  00000020  e58020fc   0    2  xxxxxxxx   1   0000010d  00000110  00000024
+[FAIL] t04_store cycle=8 field=adr exp=000000fc got=0000010d
+[FAIL] t04_store cycle=8 field=wdata exp=00000022 got=00000110
+    790     9  00000024  e5803004   0    3  00000110   1   00000015  00000000  00000028
+[FAIL] t04_store cycle=9 field=adr exp=00000004 got=00000015
+[FAIL] t04_store cycle=9 field=wdata exp=000000ff got=00000000
+    800    10  00000028  e5905004   1    5  00000000   0   00000015  00000075  0000002c
+[FAIL] t04_store cycle=10 field=wd3 exp=000000ff got=00000000
+    810    11  0000002c  e5946000   1    6  00000000   0   00000000  00000011  00000030
+[FAIL] t04_store cycle=11 field=wd3 exp=000000ff got=00000000
+    820    12  00000030  e5907000   1    7  00000011   0   00000011  00000011  00000034
+    830    13  00000034  e5840008   0    0  00000000   1   00000008  00000011  00000038
+[FAIL] t04_store cycle=13 field=adr exp=0000006c got=00000008
+[FAIL] t04_store cycle=13 field=wdata exp=00000000 got=00000011
+    840    14  00000038  e5948008   1    8  00000011   0   00000008  00000000  0000003c
+[FAIL] t04_store cycle=14 field=wd3 exp=00000000 got=00000011
+    850    15  0000003c  e0859007   1    9  00000000   0   00000000  00000000  00000040
+[FAIL] t04_store cycle=15 field=wd3 exp=00000110 got=00000000
+    860    16  00000040  eafffffe   0   15  00000040   0   00000040  00000000  00000040
+[FAIL] t04_store cycle=-1 field=R0 exp=00000000 got=00000011
+[FAIL] t04_store cycle=-1 field=R2 exp=00000022 got=00000110
+[FAIL] t04_store cycle=-1 field=R3 exp=000000ff got=00000000
+[FAIL] t04_store cycle=-1 field=R4 exp=00000064 got=00000000
+[FAIL] t04_store cycle=-1 field=R5 exp=000000ff got=00000000
+[FAIL] t04_store cycle=-1 field=R6 exp=000000ff got=00000011
+[FAIL] t04_store cycle=-1 field=R7 exp=00000011 got=00000000
+[FAIL] t04_store cycle=-1 field=R9 exp=00000110 got=00000000
+[FAIL] t04_store cycle=-1 field=M[0] exp=00000011 got=00000000
+[FAIL] t04_store cycle=-1 field=M[4] exp=000000ff got=00000000
+[FAIL] t04_store cycle=-1 field=M[8] exp=00000000 got=00000011
+[FAIL] t04_store cycle=-1 field=M[16] exp=00000000 got=00000011
+[FAIL] t04_store cycle=-1 field=M[100] exp=000000ff got=00000000
+[FAIL] t04_store cycle=-1 field=M[124] exp=00000000 got=00000011
+[FAIL] t04_store cycle=-1 field=M[252] exp=00000022 got=00000000
+[FAIL] t04_store cycle=-2 field=expect R5 exp=000000ff got=00000000
+[FAIL] t04_store cycle=-2 field=expect R6 exp=000000ff got=00000011
+[FAIL] t04_store cycle=-2 field=expect R7 exp=00000011 got=00000000
+[FAIL] t04_store cycle=-2 field=expect R9 exp=00000110 got=00000000
+[FAIL] t04_store cycle=-2 field=expect M[0] exp=00000011 got=00000000
+[FAIL] t04_store cycle=-2 field=expect M[4] exp=000000ff got=00000000
+[FAIL] t04_store cycle=-2 field=expect M[100] exp=000000ff got=00000000
+[FAIL] t04_store cycle=-2 field=expect M[252] exp=00000022 got=00000000
+TEST t04_store: FAIL (257 checks, 42 errors)
+
+===== t05_branch =====
+   time cycle  pc        instr      rw  wa3  wd3        mw  adr       wdata     pc_next
+    880     0  00000000  e2801005   1    1  00000005   0   00000005  00000000  00000004
+    890     1  00000004  e2802000   1    2  00000005   0   00000005  00000005  00000008
+[FAIL] t05_branch cycle=1 field=wd3 exp=00000000 got=00000005
+    900     2  00000008  e2803000   1    3  00000005   0   00000005  00000005  0000000c
+[FAIL] t05_branch cycle=2 field=wd3 exp=00000000 got=00000005
+    910     3  0000000c  e051c001   1   12  00000000   0   00000000  00000005  00000010
+    920     4  00000010  0a000000   0    0  00000018   0   00000018  00000005  00000018
+    930     5  00000018  e051c000   1   12  00000000   0   00000000  00000005  0000001c
+[FAIL] t05_branch cycle=5 field=wd3 exp=00000005 got=00000000
+    940     6  0000001c  0a000009   0    0  00000048   0   00000048  00000000  00000048
+[FAIL] t05_branch cycle=6 field=flags exp=00000002 got=00000006
+[FAIL] t05_branch cycle=6 field=pc_next exp=00000020 got=00000048
+    950     7  00000048  e2833002   1    3  00000002   0   00000002  00000005  0000004c
+[FAIL] t05_branch cycle=7 field=flags exp=00000002 got=00000006
+[FAIL] t05_branch cycle=7 field=pc exp=00000020 got=00000048
+[FAIL] t05_branch cycle=7 field=instr exp=e2804007 got=e2833002
+[FAIL] t05_branch cycle=7 field=pc_next exp=00000024 got=0000004c
+[FAIL] t05_branch cycle=7 field=wa3 exp=00000004 got=00000003
+[FAIL] t05_branch cycle=7 field=wd3 exp=00000007 got=00000002
+    960     8  0000004c  eafffffe   0   15  0000004c   0   0000004c  00000000  0000004c
+[FAIL] t05_branch cycle=8 field=flags exp=00000002 got=00000006
+[FAIL] t05_branch cycle=8 field=pc exp=00000024 got=0000004c
+[FAIL] t05_branch cycle=8 field=instr exp=e0822001 got=eafffffe
+[FAIL] t05_branch cycle=8 field=regwrite exp=00000001 got=00000000
+[FAIL] t05_branch cycle=8 field=pc_next exp=00000028 got=0000004c
+[FAIL] t05_branch cycle=8 field=wa3 exp=00000002 got=0000000f
+[FAIL] t05_branch cycle=8 field=wd3 exp=00000005 got=0000004c
+[FAIL] t05_branch cycle=-1 field=R0 exp=00000000 got=00000005
+[FAIL] t05_branch cycle=-1 field=R2 exp=00000005 got=00000002
+[FAIL] t05_branch cycle=-1 field=R4 exp=00000007 got=00000000
+[FAIL] t05_branch cycle=-1 field=R12 exp=00000005 got=00000000
+[FAIL] t05_branch cycle=-2 field=expect R1 exp=00000000 got=00000005
+[FAIL] t05_branch cycle=-2 field=expect R2 exp=0000000f got=00000002
+[FAIL] t05_branch cycle=-2 field=expect R4 exp=00000007 got=00000000
+[FAIL] t05_branch cycle=-2 field=expect R8 exp=00000002 got=00000000
+TEST t05_branch: FAIL (170 checks, 26 errors)
+
+===== t06_integration =====
+   time cycle  pc        instr      rw  wa3  wd3        mw  adr       wdata     pc_next
+    980     0  00000000  e280100c   1    1  0000000c   0   0000000c  00000000  00000004
+    990     1  00000004  e2802007   1    2  00000013   0   00000013  00000000  00000008
+[FAIL] t06_integration cycle=1 field=wd3 exp=00000007 got=00000013
+   1000     2  00000008  e0813002   1    3  0000001f   0   0000001f  00000013  0000000c
+[FAIL] t06_integration cycle=2 field=wd3 exp=00000013 got=0000001f
+   1010     3  0000000c  e0434002   1    4  ffffffe1   0   ffffffe1  0000001f  00000010
+[FAIL] t06_integration cycle=3 field=wd3 exp=0000000c got=ffffffe1
+   1020     4  00000010  e0035001   1    5  00000000   0   00000000  0000000c  00000014
+   1030     5  00000014  e1836001   1    6  0000000c   0   0000000c  0000000c  00000018
+[FAIL] t06_integration cycle=5 field=wd3 exp=0000001f got=0000000c
+   1040     6  00000018  e5806064   0    6  00000000   1   00000070  0000000c  0000001c
+[FAIL] t06_integration cycle=6 field=adr exp=00000064 got=00000070
+[FAIL] t06_integration cycle=6 field=wdata exp=0000001f got=0000000c
+   1050     7  0000001c  e5907064   1    7  0000000c   0   00000070  00000000  00000020
+[FAIL] t06_integration cycle=7 field=wd3 exp=0000001f got=0000000c
+   1060     8  00000020  e057c006   1   12  fffffff4   0   fffffff4  0000000c  00000024
+[FAIL] t06_integration cycle=8 field=wd3 exp=00000000 got=fffffff4
+   1070     9  00000024  0a000000   0    0  0000002c   0   0000002c  0000000c  00000028
+[FAIL] t06_integration cycle=9 field=flags exp=00000006 got=00000008
+[FAIL] t06_integration cycle=9 field=pc_next exp=0000002c got=00000028
+   1080    10  00000028  e280a001   1   10  0000000d   0   0000000d  0000000c  0000002c
+[FAIL] t06_integration cycle=10 field=flags exp=00000006 got=00000008
+[FAIL] t06_integration cycle=10 field=pc exp=0000002c got=00000028
+[FAIL] t06_integration cycle=10 field=instr exp=e2808020 got=e280a001
+[FAIL] t06_integration cycle=10 field=pc_next exp=00000030 got=0000002c
+[FAIL] t06_integration cycle=10 field=wa3 exp=00000008 got=0000000a
+[FAIL] t06_integration cycle=10 field=wd3 exp=00000020 got=0000000d
+   1090    11  0000002c  e2808020   1    8  0000002c   0   0000002c  0000000c  00000030
+[FAIL] t06_integration cycle=11 field=flags exp=00000006 got=00000008
+[FAIL] t06_integration cycle=11 field=pc exp=00000030 got=0000002c
+[FAIL] t06_integration cycle=11 field=instr exp=e2809005 got=e2808020
+[FAIL] t06_integration cycle=11 field=pc_next exp=00000034 got=00000030
+[FAIL] t06_integration cycle=11 field=wa3 exp=00000009 got=00000008
+[FAIL] t06_integration cycle=11 field=wd3 exp=00000005 got=0000002c
+qua nhieu loi, dung test t06_integration
+[FAIL] t06_integration cycle=-1 field=R0 exp=00000000 got=0000000c
+[FAIL] t06_integration cycle=-1 field=R2 exp=00000007 got=0000001f
+[FAIL] t06_integration cycle=-1 field=R3 exp=00000013 got=00000000
+[FAIL] t06_integration cycle=-1 field=R4 exp=0000000c got=00000000
+[FAIL] t06_integration cycle=-1 field=R6 exp=0000001f got=0000000c
+[FAIL] t06_integration cycle=-1 field=R7 exp=0000001f got=00000000
+[FAIL] t06_integration cycle=-1 field=R8 exp=00000020 got=00000000
+[FAIL] t06_integration cycle=-1 field=R9 exp=00000005 got=00000000
+[FAIL] t06_integration cycle=-1 field=R10 exp=00000000 got=0000000d
+[FAIL] t06_integration cycle=-1 field=R12 exp=00000000 got=fffffff4
+[FAIL] t06_integration cycle=-1 field=M[100] exp=0000001f got=00000000
+[FAIL] t06_integration cycle=-1 field=M[112] exp=00000000 got=0000000c
+[FAIL] t06_integration cycle=-2 field=expect R3 exp=00000013 got=00000000
+[FAIL] t06_integration cycle=-2 field=expect R4 exp=0000000c got=00000000
+[FAIL] t06_integration cycle=-2 field=expect R6 exp=0000001f got=0000000c
+[FAIL] t06_integration cycle=-2 field=expect R7 exp=0000001f got=00000000
+[FAIL] t06_integration cycle=-2 field=expect R10 exp=00000000 got=0000000d
+[FAIL] t06_integration cycle=-2 field=expect R11 exp=00000105 got=00000000
+[FAIL] t06_integration cycle=-2 field=expect M[100] exp=0000001f got=00000000
+[FAIL] t06_integration cycle=-2 field=expect M[104] exp=00000105 got=00000000
+TEST t06_integration: FAIL (206 checks, 42 errors)
+
+===== t07_reset_rerun =====
+   time cycle  pc        instr      rw  wa3  wd3        mw  adr       wdata     pc_next
+   1110     0  00000000  e2801003   1    1  00000003   0   00000003  00000000  00000004
+   1120     1  00000004  e2802004   1    2  00000007   0   00000007  00000000  00000008
+[FAIL] t07_reset_rerun cycle=1 field=wd3 exp=00000004 got=00000007
+   1130     2  00000008  e0813002   1    3  0000000a   0   0000000a  00000007  0000000c
+[FAIL] t07_reset_rerun cycle=2 field=wd3 exp=00000007 got=0000000a
+   1140     3  0000000c  e5803008   0    3  00000000   1   0000000b  00000000  00000010
+[FAIL] t07_reset_rerun cycle=3 field=adr exp=00000008 got=0000000b
+[FAIL] t07_reset_rerun cycle=3 field=wdata exp=00000007 got=00000000
+   1150     4  00000010  e5904008   1    4  00000000   0   0000000b  00000000  00000014
+[FAIL] t07_reset_rerun cycle=4 field=wd3 exp=00000007 got=00000000
+   1160     5  00000014  e054c003   1   12  00000000   0   00000000  00000000  00000018
+   1170     6  00000018  0a000000   0    0  00000020   0   00000020  00000003  00000020
+   1180     7  00000020  e1846001   1    6  00000003   0   00000003  00000003  00000024
+[FAIL] t07_reset_rerun cycle=7 field=wd3 exp=00000007 got=00000003
+   1190     8  00000024  eafffffe   0   15  00000024   0   00000024  00000000  00000024
+-- reset giua chung --
+   1210     9  00000000  e2801003   1    1  00000006   0   00000006  00000000  00000004
+[FAIL] t07_reset_rerun cycle=9 field=wd3 exp=00000003 got=00000006
+   1220    10  00000004  e2802004   1    2  0000000a   0   0000000a  00000000  00000008
+[FAIL] t07_reset_rerun cycle=10 field=wd3 exp=00000004 got=0000000a
+   1230    11  00000008  e0813002   1    3  00000010   0   00000010  0000000a  0000000c
+[FAIL] t07_reset_rerun cycle=11 field=wd3 exp=00000007 got=00000010
+   1240    12  0000000c  e5803008   0    3  00000000   1   0000000e  00000000  00000010
+[FAIL] t07_reset_rerun cycle=12 field=adr exp=00000008 got=0000000e
+[FAIL] t07_reset_rerun cycle=12 field=wdata exp=00000007 got=00000000
+   1270    13  00000000  e2801003   1    1  00000009   0   00000009  00000000  00000004
+[FAIL] t07_reset_rerun cycle=13 field=wd3 exp=00000003 got=00000009
+   1280    14  00000004  e2802004   1    2  0000000d   0   0000000d  00000000  00000008
+[FAIL] t07_reset_rerun cycle=14 field=wd3 exp=00000004 got=0000000d
+   1290    15  00000008  e0813002   1    3  00000016   0   00000016  0000000d  0000000c
+[FAIL] t07_reset_rerun cycle=15 field=wd3 exp=00000007 got=00000016
+   1300    16  0000000c  e5803008   0    3  00000000   1   00000011  00000000  00000010
+[FAIL] t07_reset_rerun cycle=16 field=adr exp=00000008 got=00000011
+[FAIL] t07_reset_rerun cycle=16 field=wdata exp=00000007 got=00000000
+   1310    17  00000010  e5904008   1    4  00000000   0   00000011  00000000  00000014
+[FAIL] t07_reset_rerun cycle=17 field=wd3 exp=00000007 got=00000000
+   1320    18  00000014  e054c003   1   12  00000000   0   00000000  00000000  00000018
+   1330    19  00000018  0a000000   0    0  00000020   0   00000020  00000009  00000020
+   1340    20  00000020  e1846001   1    6  00000009   0   00000009  00000009  00000024
+[FAIL] t07_reset_rerun cycle=20 field=wd3 exp=00000007 got=00000009
+   1350    21  00000024  eafffffe   0   15  00000024   0   00000024  00000000  00000024
+[FAIL] t07_reset_rerun cycle=-3 field=rerun R0 exp=00000003 got=00000009
+[FAIL] t07_reset_rerun cycle=-3 field=rerun R1 exp=00000003 got=00000009
+[FAIL] t07_reset_rerun cycle=-3 field=rerun R2 exp=0000000a got=00000016
+[FAIL] t07_reset_rerun cycle=-3 field=rerun R6 exp=00000003 got=00000009
+[FAIL] t07_reset_rerun cycle=-1 field=R0 exp=00000000 got=00000009
+[FAIL] t07_reset_rerun cycle=-1 field=R1 exp=00000003 got=00000009
+[FAIL] t07_reset_rerun cycle=-1 field=R2 exp=00000004 got=00000016
+[FAIL] t07_reset_rerun cycle=-1 field=R3 exp=00000007 got=00000000
+[FAIL] t07_reset_rerun cycle=-1 field=R4 exp=00000007 got=00000000
+[FAIL] t07_reset_rerun cycle=-1 field=R6 exp=00000007 got=00000009
+[FAIL] t07_reset_rerun cycle=-1 field=M[8] exp=00000007 got=00000000
+[FAIL] t07_reset_rerun cycle=-2 field=expect R3 exp=00000007 got=00000000
+[FAIL] t07_reset_rerun cycle=-2 field=expect R4 exp=00000007 got=00000000
+[FAIL] t07_reset_rerun cycle=-2 field=expect R6 exp=00000007 got=00000009
+[FAIL] t07_reset_rerun cycle=-2 field=expect M[8] exp=00000007 got=00000000
+TEST t07_reset_rerun: FAIL (376 checks, 33 errors)
+
+==== TONG KET: 8 test, 8 FAIL, 1993 checks, 275 errors ====
+SOME TESTS FAILED

@@ -1,0 +1,35 @@
+COVERAGE SUMMARY
+-- lenh --
+  ADD                                   40       COVERED
+  SUB                                    7       COVERED
+  SUBS (dung cho BEQ Rn,Rm)              9       COVERED
+  AND                                   10       COVERED
+  ORR                                   11       COVERED
+  LDR                                   26       COVERED
+  STR                                   18       COVERED
+  BEQ                                    7       COVERED
+  B                                      8       COVERED
+-- nhanh --
+  BEQ taken                              4       COVERED
+  BEQ not taken                          3       COVERED
+  nhanh toi                              5       COVERED
+  nhanh lui                              1       COVERED
+-- toan hang ALU --
+  toan hang = 0                         36       COVERED
+  2 toan hang bang nhau                 14       COVERED
+  2 toan hang khac nhau                 63       COVERED
+  toan hang 0xFFFFFFFF                   5       COVERED
+  mau bit xen ke AAAA/5555               7       COVERED
+  so am                                 15       COVERED
+  AND/ORR 1 bit voi 0                    3       COVERED
+  tran so (V)                            2       COVERED
+  nho (C) khi cong                       3       COVERED
+-- bo nho --
+  so dia chi LDR khac nhau (>=2)        12       COVERED
+  so dia chi STR khac nhau (>=2)        13       COVERED
+  STR ghi de cung dia chi                4       COVERED
+  LDR doc gia tri 0                      2       COVERED
+-- chuong trinh --
+  chuong trinh tich hop                  2       COVERED
+  reset giua chung                       1       COVERED
+TONG: 28/28 muc = 100%

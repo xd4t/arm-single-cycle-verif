@@ -1,0 +1,35 @@
+BUG INJECTION - ket qua chay ModelSim
+Model Technology ModelSim - INTEL FPGA STARTER EDITION vsim 2020.1 Simulator 2020.02 Feb 28 2020
+
+Ngay chay: 2026-11-24 (chay lai sau khi BUG_4 khong cai loi trong luc reset)
+
+== BUG_1 ==
+Test FAIL: t00 t02 t06 t07 
+==== TONG KET: 8 test, 4 FAIL, 2653 checks, 77 errors ====
+Dong FAIL dau tien: [FAIL] t00_book cycle=4 field=wd3 exp=00000007 got=00000001
+
+== BUG_2 ==
+Test FAIL: t00 t05 t06 
+==== TONG KET: 8 test, 3 FAIL, 2107 checks, 50 errors ====
+Dong FAIL dau tien: [FAIL] t00_book cycle=8 field=pc_next exp=00000024 got=00000058
+
+== BUG_3 ==
+Test FAIL: t00 t01 t02 t04 t06 t07 
+==== TONG KET: 8 test, 6 FAIL, 2361 checks, 113 errors ====
+Dong FAIL dau tien: [FAIL] t00_book cycle=14 field=memwrite exp=00000001 got=00000000
+
+== BUG_4 ==
+Test FAIL: t00 t01 t02 t03 t04 t05 t06 t07 
+==== TONG KET: 8 test, 8 FAIL, 1993 checks, 275 errors ====
+Dong FAIL dau tien: [FAIL] t00_book cycle=3 field=wd3 exp=00000003 got=fffffff7
+
+== BUG_5 ==
+Test FAIL: t00 t01 t02 t03 t04 t05 t06 t07 
+==== TONG KET: 8 test, 8 FAIL, 2107 checks, 110 errors ====
+Dong FAIL dau tien: [FAIL] t00_book cycle=10 field=pc_next exp=00000030 got=0000002c
+
+So voi bang mong doi (BUG_1: t00,t02,t06,t07; BUG_2: t00,t05,t06; BUG_3: t00,t01,t02,t04,t06,t07; BUG_4, BUG_5: ca 8 test): KHOP HOAN TOAN.
+BUG_4: bus Instr khong co X; dong FAIL dau tien la field=wd3, giong Icarus.
+BUG_4: con 19 dong FAIL co gia tri x/X (18 trong t02_logic: 7 xxxxxxxx, 10 XXXXXXXX, 1 0000000X; 1 trong t03_load: xxxxxxxx).
+  Nguyen nhan: trong t02_logic, LDR R1,[R0] ghi nham vao R0 (=aaaaaaaa) lam cac LDR sau co dia chi >= 256; trong t03_load, ADD R1,R0,#40 ghi nham 0x28 vao R0 lam LDR R6,[R0,#252] doc o 0x124 (>= 256). Ca hai deu ngoai dmem -> doc ra X (dung thiet ke dmem.sv), la he qua binh thuong cua loi.
+Ket luan: 5/5 loi cai thu deu bi testbench bat.
